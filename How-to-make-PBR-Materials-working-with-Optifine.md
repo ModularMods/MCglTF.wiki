@@ -14,7 +14,7 @@ https://bitslablab.com/bslshaders/
 
 ![BSL Shaders preview](https://user-images.githubusercontent.com/39574697/157256594-25b17d30-5061-4429-923a-a04331bf34b8.png)
 
-This is the currently known the shaderpack that work properly with MCglTF in most case.
+This is the currently known shaderpack that work properly with MCglTF in most case.
 
 But there are still some steps need to do to make PBR Materials working.
 ### Patch materialGbuffers.glsl
