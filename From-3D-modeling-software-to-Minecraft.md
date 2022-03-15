@@ -6,19 +6,23 @@ Before you start creating or converting an exsisting model, you must know why MC
 
 So whether it is glTF V1 or glTF V2, you must define material properties inside `extras` of `materials`.
 ```json
-"extras": {
-	"baseColorTexture": {
-		"index": 0,
-	},
-	"normalTexture": {
-		"index": 0,
-	},
-	"specularTexture": {
-		"index": 0,
-	},
-	"baseColorFactor": [1.0, 1.0, 1.0, 1.0],
-	"doubleSided": false
-}
+"materials": [
+	{
+		"extras": {
+			"baseColorTexture": {
+				"index": 0,
+			},
+			"normalTexture": {
+				"index": 0,
+			},
+			"specularTexture": {
+				"index": 0,
+			},
+			"baseColorFactor": [1.0, 1.0, 1.0, 1.0],
+			"doubleSided": false
+		}
+	}
+]
 ```
 
 Property | Description | Default Value
@@ -51,7 +55,7 @@ If your model will use normal maps, please read this [topic](https://bgolus.medi
 - `Height` **cannot be used** and leave that channel to 255, because MCglTF dose not support _Parallax Occlusion Mapping_ from this shader pack.
 - Converting from glTF V2 emissive texture to emissive strength in blue channel of specular map is a bit tricky.
 - 1. You need to knockout black area of original emissive texture, and cover it on color map.
-- 2. Make the original emissive texture into black and white and then combines with specular map, this may takes some adjustment to make sure emissive strength is looking right.
+- 2. Make the original emissive texture into black and white and then combines with specular map, this may takes some adjustment to make sure emissive strength looks right in game.
 
 #### Additional Note
 If you are looking for a free image editor to handle these RGBA channel, I recommend you to use [paint.NET](https://www.getpaint.net/) with [Modify Channels plugin](https://forums.getpaint.net/topic/110805-modify-channels-v111-2022-03-07/). As for adjust black and white conversion for emissive texture, you can try _Black and White+_ from [BoltBait's plugin](https://forums.getpaint.net/topic/113220-boltbaits-plugin-pack-for-pdn-v4212-and-beyond-updated-july-16-2020/).
