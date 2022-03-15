@@ -54,7 +54,7 @@ If your model will use normal maps, please read this [topic](https://bgolus.medi
 - 2. Make the original emissive texture into black and white and then combines with specular map, this may takes some adjustment to make sure emissive strength is looking right.
 
 #### Additional Note
-If you are looking for a free image editor to do these RGBA channel handling, I recommend you to use [paint.NET](https://www.getpaint.net/) with [Modify Channels plugin](https://forums.getpaint.net/topic/110805-modify-channels-v111-2022-03-07/). As for adjust black and white conversion for emissive texture, you can try _Black and White+_ from [BoltBait's plugin](https://forums.getpaint.net/topic/113220-boltbaits-plugin-pack-for-pdn-v4212-and-beyond-updated-july-16-2020/).
+If you are looking for a free image editor to handle these RGBA channel, I recommend you to use [paint.NET](https://www.getpaint.net/) with [Modify Channels plugin](https://forums.getpaint.net/topic/110805-modify-channels-v111-2022-03-07/). As for adjust black and white conversion for emissive texture, you can try _Black and White+_ from [BoltBait's plugin](https://forums.getpaint.net/topic/113220-boltbaits-plugin-pack-for-pdn-v4212-and-beyond-updated-july-16-2020/).
 ## Convert Your Model to glTF
 _(Coming Soon!)_
 ## ResourceLocation for External Images and Buffers Resource
