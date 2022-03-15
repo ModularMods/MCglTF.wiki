@@ -56,7 +56,41 @@ If your model will use normal maps, please read this [topic](https://bgolus.medi
 #### Additional Note
 If you are looking for a free image editor to handle these RGBA channel, I recommend you to use [paint.NET](https://www.getpaint.net/) with [Modify Channels plugin](https://forums.getpaint.net/topic/110805-modify-channels-v111-2022-03-07/). As for adjust black and white conversion for emissive texture, you can try _Black and White+_ from [BoltBait's plugin](https://forums.getpaint.net/topic/113220-boltbaits-plugin-pack-for-pdn-v4212-and-beyond-updated-july-16-2020/).
 ## Convert Your Model to glTF
-_(Coming Soon!)_
+Some 3D modeling software support exporting glTF model. But if not, you can export your model as FBX format and using [FBX2glTF](https://github.com/facebookincubator/FBX2glTF) to convert to glTF.
+
+By using FBX2glTF, you can use `-keep-attribute` to remove some unwanted attributes to reduce file size.
+
+For example, if your model is just a simple cube-ish model like Vanilla, `-keep-attribute position color uv0` would be enough.
+
+After conversion is done, now it is time to preview your glTF file in [VSCode](https://code.visualstudio.com/) with [glTF tools extension](https://marketplace.visualstudio.com/items?itemName=cesium.gltf-vscode).
+
+There are 4 render engine in glTF tools extension. From my experience, if one of render engine render your model properly like in what you see in your 3D modeling software, that means this model will work properly in MCglTF.
+
+The VSCode can be also a tool for add those required `extras` properties for MCglTF or editing transform for nodes, since it will highlight any problem if you are doing something wrong.
+
+Finally, if you are not going to export model as .glb, you can find any Json extension for VSCode to make your .glTF compact by remove any indent and convert text into one line.
 ## ResourceLocation for External Images and Buffers Resource
-_(Coming Soon!)_
+Since you can not use any relative or absolute path for `uri` in MCglTF, you need to use **ResourceLocation** for those external resources as usual.
+
+Simply adds `resourceLocation` property inside `extras` of the `buffers` and `images`.
+```json
+"buffers": [
+	{
+		"uri": "buffer.bin",
+		"extras": {
+			"resourceLocation": "domain:your/resource/location/buffer.bin"
+		}
+	}
+]
+```
+```json
+"images": [
+	{
+		"uri": "image.png",
+		"extras": {
+			"resourceLocation": "domain:your/resource/location/image.png"
+		}
+	}
+]
+```
 
