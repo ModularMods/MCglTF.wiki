@@ -49,7 +49,7 @@ If your model will use normal maps, please read this [topic](https://bgolus.medi
 - `Glossiness` is invert of `Roughness`.
 - Normal texture in glTF specification is OpenGL Y+ orientation, so you need to invert green channel of normal textures from exsisting glTF model.
 - `Height` **cannot be used** and leave that channel to 255, because MCglTF dose not support _Parallax Occlusion Mapping_ from this shader pack.
-- Converting from glTF V2 emissive texture to emissive strength in blue channel of specular map is much trickier.
+- Converting from glTF V2 emissive texture to emissive strength in blue channel of specular map is a bit tricky.
 - 1. You need to knockout black area of original emissive texture, and cover it on color map.
 - 2. Make the original emissive texture into black and white and then combines with specular map, this may takes some adjustment to make sure emissive strength is looking right.
 
