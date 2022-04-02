@@ -10,13 +10,13 @@ So whether it is glTF V1 or glTF V2, you must define material properties inside 
 	{
 		"extras": {
 			"baseColorTexture": {
-				"index": 0,
+				"index": 0
 			},
 			"normalTexture": {
-				"index": 0,
+				"index": 0
 			},
 			"specularTexture": {
-				"index": 0,
+				"index": 0
 			},
 			"baseColorFactor": [1.0, 1.0, 1.0, 1.0],
 			"doubleSided": false
