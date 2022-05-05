@@ -12,12 +12,16 @@ Choose one of the shaderpack list below, and put downloaded shaderpack into `sha
 ## BSL Shaders
 https://bitslablab.com/bslshaders/
 
-![BSL Shaders preview](https://user-images.githubusercontent.com/39574697/157256594-25b17d30-5061-4429-923a-a04331bf34b8.png)
+![Preview](https://user-images.githubusercontent.com/39574697/157256594-25b17d30-5061-4429-923a-a04331bf34b8.png)
 
-This is the currently known shaderpack that work properly with MCglTF in most case.
+Most BSL based shaderpack will work properly with MCglTF.
+
+https://bitslablab.com/bslshaders/#extras
 
 But there are still some steps need to do to make PBR Materials working.
-### Patch materialGbuffers.glsl
+### ~~Patch materialGbuffers.glsl~~
+*__Update 2022/5/4:__ With the recent release of MCglTF which fix the compatibility issue Parallax Occlusion Mapping, you don't necessary need to apply this patch anymore.*
+
 *This patch is based on **BSL v8.1.02.1**, future version of BSL Shaders may fix this issue.*
 
 In this section, you need to use the Zip Archiver you familiar to fix `materialGbuffers.glsl`.
@@ -74,20 +78,53 @@ normalMap = vec3(texture2D(normals, texCoord).xy, 0.0) * 2.0 - 1.0;
 ***
 What this patch done is preventing Normal Map and Specular Map got shifted and stretched even when `Parallax Occlusion Mapping` is **turn off**.
 ### Shader Setting
-In Minecraft `Options`/`Video Settings`/`Shaders`, select the modified BSL shader pack edit by yourself and then click `Shader Options`.
+In Minecraft `Options`/`Video Settings`/`Shaders`, select the BSL shader pack and then click `Shader Options`.
 
 ![Shaders](https://user-images.githubusercontent.com/39574697/157254749-8d719fb9-4e31-495f-b921-df45d7ef805f.png)
 
-In `Shader Options`/`Material`, **turn on** `Advanced Materials` and make sure the `Material Format` is **SEUS/Old PBR**.
+In `Shader Options`/`Material`, **turn on** `Advanced Materials` and make sure the `Material Format` match the mod that dependent on MCglTF you used. (In most case **SEUS/Old PBR**)
 
 ![Material](https://user-images.githubusercontent.com/39574697/157255588-12a3b4da-a01f-487c-a6e1-d2829c047ee2.png)
 
-Then navigate into `Normals & Parallax`, **turn off** `Parallax Occlusion Mapping`.
-
-![Normals & Parallax](https://user-images.githubusercontent.com/39574697/157255710-f7ebbbfa-3e52-4772-a5ea-3bd499cadffb.png)
-
 Opitionally in `Normals & Parallax`, if you don't like Normal Map effect fade out when looking downward in first person, you can **turn off** `Normal Dampening`.
 
-![Normal Dampening](https://user-images.githubusercontent.com/39574697/157255932-91e16f7d-ba25-4415-ad99-6c6ad6c769a5.png)
+![Normal Dampening](https://user-images.githubusercontent.com/39574697/166855134-6020122f-b24b-4384-93d1-3f2b3e7375be.png)
+
+Now it is done, enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+## AstraLex Shaders (BSL Edit)
+https://lextermina7.wixsite.com/astralex
+
+![Preview](https://user-images.githubusercontent.com/39574697/166855257-b14e24a6-f6a7-4522-9502-3a86a16f78e7.png)
+
+In Minecraft `Options`/`Video Settings`/`Shaders`, select the AstraLex Shaders pack and then click `Shader Options`.
+
+![Shaders](https://user-images.githubusercontent.com/39574697/166855331-bfd8070d-9d34-496a-9dde-d50a56894989.png)
+
+In `Shader Options`/`Advanced Materials`, make sure `Advanced Materials` is on and the `Material Format` match the mod that dependent on MCglTF you used. (In most case **Seus PBR (Old PBR)**)
+
+![Material](https://user-images.githubusercontent.com/39574697/166855436-bdb3fe44-0494-4dde-b83f-13fbeee67b91.png)
+
+Then navigate into `Reflections`, **turn on** `Specular Reflection` and `Rough Reflection`.
+
+![Specular Reflections](https://user-images.githubusercontent.com/39574697/166855513-aa72cb76-9b6e-46bb-8a77-f24ccbf2b09e.png)
+![Rough Reflections](https://user-images.githubusercontent.com/39574697/166855552-1f99090e-dc7d-48a0-a94f-63a9ce5a0188.png)
+
+Opitionally in `Shader Options`/`Advanced Materials`, if you don't like Normal Map effect fade out when looking downward in first person, you can **turn off** `Normal Dampening`.
+
+![Normal Dampening](https://user-images.githubusercontent.com/39574697/166855623-26094db3-933e-46e3-9747-17caa48a9476.png)
+
+Now it is done, enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+## Complementary Shaders
+https://www.curseforge.com/minecraft/customization/complementary-shaders
+
+![Preview](https://user-images.githubusercontent.com/39574697/166855706-d6f4d132-2633-4050-98c4-f646af087de7.png)
+
+In Minecraft `Options`/`Video Settings`/`Shaders`, select the Complementary Shaders pack and then click `Shader Options`.
+
+![Shaders](https://user-images.githubusercontent.com/39574697/166855758-b5a8df34-04d5-4d07-bb9a-45395cea57be.png)
+
+In `Shader Options`, change `RP Support` to either `labPBR (RP Required)` or `SEUS PBR (RP Required)` based on the mod that dependent on MCglTF you used. (In most case **SEUS PBR (RP Required)**)
+
+![Material](https://user-images.githubusercontent.com/39574697/166855878-f2973207-a5a8-48df-95c1-7feef1f6ee60.png)
 
 Now it is done, enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
