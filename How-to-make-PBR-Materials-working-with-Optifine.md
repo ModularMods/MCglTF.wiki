@@ -95,7 +95,7 @@ Now it is done, enjoy the 3D models which provided by your Mod author that looke
 https://lextermina7.wixsite.com/astralex
 
 ![Preview](https://user-images.githubusercontent.com/39574697/166855257-b14e24a6-f6a7-4522-9502-3a86a16f78e7.png)
-
+### Shader Setting
 In Minecraft `Options`/`Video Settings`/`Shaders`, select the AstraLex Shaders pack and then click `Shader Options`.
 
 ![Shaders](https://user-images.githubusercontent.com/39574697/166855331-bfd8070d-9d34-496a-9dde-d50a56894989.png)
@@ -118,7 +118,7 @@ Now it is done, enjoy the 3D models which provided by your Mod author that looke
 https://www.curseforge.com/minecraft/customization/complementary-shaders
 
 ![Preview](https://user-images.githubusercontent.com/39574697/166855706-d6f4d132-2633-4050-98c4-f646af087de7.png)
-
+### Shader Setting
 In Minecraft `Options`/`Video Settings`/`Shaders`, select the Complementary Shaders pack and then click `Shader Options`.
 
 ![Shaders](https://user-images.githubusercontent.com/39574697/166855758-b5a8df34-04d5-4d07-bb9a-45395cea57be.png)
