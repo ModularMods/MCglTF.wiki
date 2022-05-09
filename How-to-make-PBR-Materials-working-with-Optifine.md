@@ -1,4 +1,5 @@
 *This is for everyone. Modder that used PBR materials for glTF models, should inform their users to watch this tutorial.*
+
 ## Download and Install Optifine
 https://optifine.net/downloads
 
@@ -9,6 +10,11 @@ Double click downloaded Optifine .jar file to extract Optifine Mod into `mods` f
 Run Minecraft and close it to make `shaderpacks` folder exist in your Game Dir.
 
 Choose one of the shaderpack list below, and put downloaded shaderpack into `shaderpacks` folder.
+* BSL Shaders
+* AstraLex Shaders (BSL Edit)
+* Complementary Shaders
+* DrDestens MinecraftShaders
+
 ## BSL Shaders
 https://bitslablab.com/bslshaders/
 
@@ -18,7 +24,9 @@ Most BSL based shaderpack will work properly with MCglTF.
 
 https://bitslablab.com/bslshaders/#extras
 
-But there are still some steps need to do to make PBR Materials working.
+### Known issues
+* `1.16.5 and above` Item with normal mapped model that is put in the Item Frame will have weird lighting result. This may be addressed in the upcoming rewrite of BSL Shader. This issue dose not affect AstraLex Shaders and Complementary Shaders.
+
 ### ~~Patch materialGbuffers.glsl~~
 *__Update 2022/5/4:__ With the recent release of MCglTF which fix the compatibility issue Parallax Occlusion Mapping, you don't necessary need to apply this patch anymore.*
 
@@ -26,7 +34,7 @@ But there are still some steps need to do to make PBR Materials working.
 
 In this section, you need to use the Zip Archiver you familiar to fix `materialGbuffers.glsl`.
 
-`materialGbuffers.glsl` is located at `shaders/lib/surface/` of BSL shaderpack zip file.
+`materialGbuffers.glsl` is located at `shaders/lib/surface/` of shaderpack zip file.
 
 Extract `materialGbuffers.glsl` for editing as describe below with the desired text editor you prefered, and then put it back into the shaderpack zip file once finish.
 
@@ -77,6 +85,7 @@ normalMap = vec3(texture2D(normals, texCoord).xy, 0.0) * 2.0 - 1.0;
 ```
 ***
 What this patch done is preventing Normal Map and Specular Map got shifted and stretched even when `Parallax Occlusion Mapping` is **turn off**.
+
 ### Shader Setting
 In Minecraft `Options`/`Video Settings`/`Shaders`, select the BSL shader pack and then click `Shader Options`.
 
@@ -86,15 +95,17 @@ In `Shader Options`/`Material`, **turn on** `Advanced Materials` and make sure t
 
 ![Material](https://user-images.githubusercontent.com/39574697/157255588-12a3b4da-a01f-487c-a6e1-d2829c047ee2.png)
 
-Opitionally in `Normals & Parallax`, if you don't like Normal Map effect fade out when looking downward in first person, you can **turn off** `Normal Dampening`.
+Optionally in `Normals & Parallax`, if you don't like Normal Map effect fade out when looking downward in first person, you can **turn off** `Normal Dampening`.
 
 ![Normal Dampening](https://user-images.githubusercontent.com/39574697/166855134-6020122f-b24b-4384-93d1-3f2b3e7375be.png)
 
-Now it is done, enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+Now it is done. Enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+
 ## AstraLex Shaders (BSL Edit)
 https://lextermina7.wixsite.com/astralex
 
 ![Preview](https://user-images.githubusercontent.com/39574697/166855257-b14e24a6-f6a7-4522-9502-3a86a16f78e7.png)
+
 ### Shader Setting
 In Minecraft `Options`/`Video Settings`/`Shaders`, select the AstraLex Shaders pack and then click `Shader Options`.
 
@@ -109,11 +120,12 @@ Then navigate into `Reflections`, **turn on** `Specular Reflection` and `Rough R
 ![Specular Reflections](https://user-images.githubusercontent.com/39574697/166855513-aa72cb76-9b6e-46bb-8a77-f24ccbf2b09e.png)
 ![Rough Reflections](https://user-images.githubusercontent.com/39574697/166855552-1f99090e-dc7d-48a0-a94f-63a9ce5a0188.png)
 
-Opitionally in `Shader Options`/`Advanced Materials`, if you don't like Normal Map effect fade out when looking downward in first person, you can **turn off** `Normal Dampening`.
+Optionally in `Shader Options`/`Advanced Materials`, if you don't like Normal Map effect fade out when looking downward in first person, you can **turn off** `Normal Dampening`.
 
 ![Normal Dampening](https://user-images.githubusercontent.com/39574697/166855623-26094db3-933e-46e3-9747-17caa48a9476.png)
 
-Now it is done, enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+Now it is done. Enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+
 ## Complementary Shaders
 https://www.curseforge.com/minecraft/customization/complementary-shaders
 
@@ -127,4 +139,60 @@ In `Shader Options`, change `RP Support` to either `labPBR (RP Required)` or `SE
 
 ![Material](https://user-images.githubusercontent.com/39574697/166855878-f2973207-a5a8-48df-95c1-7feef1f6ee60.png)
 
-Now it is done, enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+Now it is done. Enjoy the 3D models which provided by your Mod author that looked like it was coming from 3A Game.
+
+## DrDestens MinecraftShaders
+https://www.curseforge.com/minecraft/customization/drdestens-minecraftshaders
+
+![Preview](https://user-images.githubusercontent.com/39574697/167409046-6931edf3-2a99-4f8d-ab92-5936975be215.png)
+
+This shaderpack dose not take the sky for reflection, so the PBR effect is a little bit off.
+
+### Patch vertex_transform.glsl and vertex_transform_simple.glsl
+*This patch is based on **DrDestens MinecraftShaders v1.5.6**, it has been confirm by DrDestens and will be fixed soon.*
+
+In this section, you need to use the Zip Archiver you familiar to fix `vertex_transform.glsl` and `vertex_transform_simple.glsl`.
+
+`vertex_transform.glsl` and `vertex_transform_simple.glsl` are located at `shaders/lib/` of shaderpack zip file.
+
+Extract `vertex_transform.glsl` and `vertex_transform_simple.glsl` for editing as describe below with the desired text editor you prefered, and then put it back into the shaderpack zip file once finish.
+
+*Replace these line*
+```glsl
+mat3 getTBN(vec4 tangentAttribute) {
+	vec3 normal  = normalize(gl_NormalMatrix * gl_Normal);
+	vec3 tangent = normalize(gl_NormalMatrix * (tangentAttribute.xyz / tangentAttribute.w));
+	return mat3(tangent, cross(tangent, normal), normal);
+}
+```
+*With these line*
+```glsl
+mat3 getTBN(vec4 tangentAttribute) {
+	vec3 normal  = normalize(gl_NormalMatrix * gl_Normal);
+	vec3 tangent = normalize(gl_NormalMatrix * tangentAttribute.xyz);
+	vec3 binormal = normalize(gl_NormalMatrix * cross(tangentAttribute.xyz, gl_Normal.xyz) * tangentAttribute.w);
+	return mat3(tangent, binormal, normal);
+}
+```
+***
+What this patch done is to get a correct lighting result on normal mapped model.
+
+### Shader Setting
+In Minecraft `Options`/`Video Settings`/`Shaders`, select the DrDestens MinecraftShaders pack and then click `Shader Options`.
+
+![Shaders](https://user-images.githubusercontent.com/39574697/167409351-cd062550-906a-4e86-9741-8194f2788e23.png)
+
+In `Shader Options`/`Advanced Materials`, **turn on** `PBR` and make sure the `PBR Format` match the mod that dependent on MCglTF you used. (In most case **SEUS/Old PBR**)
+
+![PBR](https://user-images.githubusercontent.com/39574697/167409444-487d786d-f056-4901-9ed5-dd49686d3f67.png)
+![PBR Format](https://user-images.githubusercontent.com/39574697/167409508-88602703-3535-4bc4-86ce-58b64d84912e.png)
+
+**Turn off** `Normal Mapping Fix`, otherwise you will get weird lighting result of normal mapped Item model in Item Frame.
+
+![Normal Mapping Fix](https://user-images.githubusercontent.com/39574697/167409673-53b980ba-28fb-448c-ba58-373018ed0b1b.png)
+
+Optionally, you can set `PBR Blend` higher to gain more reflection on the surface.
+
+![PBR Blend](https://user-images.githubusercontent.com/39574697/167409569-b19ae522-4771-40b8-b3e9-19a6855c0888.png)
+
+Now it is done. Despite the result is not as perfect as BSL based shader, but you can run PBR Material smoothly on low end computer.
