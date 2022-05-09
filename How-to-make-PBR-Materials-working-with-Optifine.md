@@ -182,7 +182,7 @@ In Minecraft `Options`/`Video Settings`/`Shaders`, select the DrDestens Minecraf
 
 ![Shaders](https://user-images.githubusercontent.com/39574697/167409351-cd062550-906a-4e86-9741-8194f2788e23.png)
 
-In `Shader Options`/`Advanced Materials`, **turn on** `PBR` and make sure the `PBR Format` match the mod that dependent on MCglTF you used. (In most case **SEUS/Old PBR**)
+In `Shader Options`/`Physically Based Rendering`, **turn on** `PBR` and make sure the `PBR Format` match the mod that dependent on MCglTF you used. (In most case **SEUS/Old PBR**)
 
 ![PBR](https://user-images.githubusercontent.com/39574697/167409444-487d786d-f056-4901-9ed5-dd49686d3f67.png)
 ![PBR Format](https://user-images.githubusercontent.com/39574697/167409508-88602703-3535-4bc4-86ce-58b64d84912e.png)
