@@ -10,10 +10,10 @@ Double click downloaded Optifine .jar file to extract Optifine Mod into `mods` f
 Run Minecraft and close it to make `shaderpacks` folder exist in your Game Dir.
 
 Choose one of the shaderpack list below, and put downloaded shaderpack into `shaderpacks` folder.
-* BSL Shaders
-* AstraLex Shaders (BSL Edit)
-* Complementary Shaders
-* DrDestens MinecraftShaders
+* [BSL Shaders](#bsl-shaders)
+* [AstraLex Shaders (BSL Edit)](#astralex-shaders-bsl-edit)
+* [Complementary Shaders](#complementary-shaders)
+* [DrDestens MinecraftShaders](#drdestens-minecraftshaders)
 
 ## BSL Shaders
 https://bitslablab.com/bslshaders/
@@ -111,7 +111,7 @@ In Minecraft `Options`/`Video Settings`/`Shaders`, select the AstraLex Shaders p
 
 ![Shaders](https://user-images.githubusercontent.com/39574697/166855331-bfd8070d-9d34-496a-9dde-d50a56894989.png)
 
-In `Shader Options`/`Advanced Materials`, make sure `Advanced Materials` is on and the `Material Format` match the mod that dependent on MCglTF you used. (In most case **Seus PBR (Old PBR)**)
+In `Shader Options`/`Advanced Materials`, make sure `Advanced Materials` is **on** and the `Material Format` match the mod that dependent on MCglTF you used. (In most case **Seus PBR (Old PBR)**)
 
 ![Material](https://user-images.githubusercontent.com/39574697/166855436-bdb3fe44-0494-4dde-b83f-13fbeee67b91.png)
 
@@ -149,7 +149,7 @@ https://www.curseforge.com/minecraft/customization/drdestens-minecraftshaders
 This shaderpack dose not take the sky for reflection, so the PBR effect is a little bit off.
 
 ### Patch vertex_transform.glsl and vertex_transform_simple.glsl
-*This patch is based on **DrDestens MinecraftShaders v1.5.6**, it has been confirm by DrDestens and will be fixed soon.*
+*This patch is based on **DrDestens MinecraftShaders v1.5.6**, it has been confirm by DrDestens and may be fixed in the future.*
 
 In this section, you need to use the Zip Archiver you familiar to fix `vertex_transform.glsl` and `vertex_transform_simple.glsl`.
 
