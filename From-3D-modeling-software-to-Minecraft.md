@@ -1,4 +1,4 @@
-_This is for 3D Content Artist, I assume you have already read the overview of glTF._
+_This is for 3D Content Artist that use Windows 10 x86 platiform for content creation, I assume you have already read the overview of glTF._
 ## Materials and Textures Preparation
 Before you start creating or converting an exsisting model, you must know why MCglTF dose not use exsisting material properties defined by glTF specification.
 1. Properties inside `materials` have a lots of different between glTF V1 and V2 specification.
