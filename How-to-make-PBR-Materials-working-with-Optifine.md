@@ -24,9 +24,24 @@ Most BSL based shaderpack will work properly with MCglTF.
 
 https://bitslablab.com/bslshaders/#extras
 
-### Known issues
-* `1.16.5 and above` Item with normal mapped model that is put in the Item Frame will have weird lighting result. This may be addressed in the upcoming rewrite of BSL Shader. This issue dose not affect AstraLex Shaders and Complementary Shaders.
+### Patch entity.properties
+In this section, you need to use the Zip Archiver you familiar to fix `entity.properties`.
 
+`entity.properties` is located at `shaders` of shaderpack zip file.
+
+Extract `entity.properties` for editing as describe below with the desired text editor you prefered, and then put it back into the shaderpack zip file once finish.
+
+*Find this line*
+```properties
+entity.10100=minecraft:item_frame minecraft:painting minecraft:glow_item_frame
+```
+
+*Remove `minecraft:item_frame` and `minecraft:glow_item_frame`*
+```properties
+entity.10100=minecraft:painting
+```
+
+What this patch done is preventing normal mapped model in the Item Frame have weird lighting result after Minecraft version 1.12.2.
 ### ~~Patch materialGbuffers.glsl~~
 *__Update 2022/5/4:__ With the recent release of MCglTF which fix the compatibility issue Parallax Occlusion Mapping, you don't necessary need to apply this patch anymore.*
 
