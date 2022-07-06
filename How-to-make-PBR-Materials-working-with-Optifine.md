@@ -120,7 +120,26 @@ Now it is done. Enjoy the 3D models which provided by your Mod author that looke
 https://lextermina7.wixsite.com/astralex
 
 ![Preview](https://user-images.githubusercontent.com/39574697/166855257-b14e24a6-f6a7-4522-9502-3a86a16f78e7.png)
+### Patch gbuffers_entities.glsl
+*This patch is applied to the AstraLex Shaders v51.0 and above, [similar to the issue that had been described above](#patch-entityproperties).*
 
+In this section, you need to use the Zip Archiver you familiar to fix `gbuffers_entities.glsl`.
+
+`gbuffers_entities.glsl` is located at `shaders/program/` of shaderpack zip file.
+
+Extract `gbuffers_entities.glsl` for editing as describe below with the desired text editor you prefered, and then put it back into the shaderpack zip file once finish.
+
+*Find this line*
+```glsl
+float skipAdvMat  =float(entityId == 10100 || entityId == 10002 || entityId == 10312 || entityId == 10315);
+```
+
+*Remove `|| entityId == 10312 `*
+```glsl
+float skipAdvMat  =float(entityId == 10100 || entityId == 10002 || entityId == 10315);
+```
+
+What this patch done is preventing normal mapped model in the Item Frame have weird lighting result after Minecraft version 1.12.2.
 ### Shader Setting
 In Minecraft `Options`/`Video Settings`/`Shaders`, select the AstraLex Shaders pack and then click `Shader Options`.
 
