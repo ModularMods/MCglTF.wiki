@@ -7,6 +7,10 @@ Double click downloaded Optifine .jar file to extract Optifine Mod into `mods` f
 
 ![optifine extract](https://user-images.githubusercontent.com/39574697/157254300-3703f568-d599-43a3-a5cf-fd888c810141.png)
 
+For Fabric users, please also download and install OptiFabric.
+
+https://www.curseforge.com/minecraft/mc-mods/optifabric
+
 Run Minecraft and close it to make `shaderpacks` folder exist in your Game Dir.
 
 Choose one of the shaderpack list below, and put downloaded shaderpack into `shaderpacks` folder.
